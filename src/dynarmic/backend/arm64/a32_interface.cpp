@@ -60,6 +60,10 @@ struct Jit::Impl final {
         return hr;
     }
 
+    std::uint64_t CodeCacheFullClears() const {
+        return current_address_space.cache_full_clears;
+    }
+
     void ClearCache() {
         std::unique_lock lock{invalidation_mutex};
         invalidate_entire_cache = true;
@@ -167,6 +171,10 @@ Jit::Jit(UserConfig conf)
         : impl(std::make_unique<Impl>(this, conf)) {}
 
 Jit::~Jit() = default;
+
+std::uint64_t Jit::CodeCacheFullClears() const {
+    return impl->CodeCacheFullClears();
+}
 
 HaltReason Jit::Run() {
     return impl->Run();

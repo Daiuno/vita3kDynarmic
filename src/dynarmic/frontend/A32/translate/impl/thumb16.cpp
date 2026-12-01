@@ -639,7 +639,7 @@ bool TranslatorVisitor::thumb16_SUB_sp(Imm<7> imm7) {
 
 // SEV<c>
 bool TranslatorVisitor::thumb16_SEV() {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
     return RaiseException(Exception::SendEvent);
@@ -647,7 +647,7 @@ bool TranslatorVisitor::thumb16_SEV() {
 
 // SEVL<c>
 bool TranslatorVisitor::thumb16_SEVL() {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
     return RaiseException(Exception::SendEventLocal);
@@ -655,7 +655,7 @@ bool TranslatorVisitor::thumb16_SEVL() {
 
 // WFE<c>
 bool TranslatorVisitor::thumb16_WFE() {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
     return RaiseException(Exception::WaitForEvent);
@@ -671,7 +671,7 @@ bool TranslatorVisitor::thumb16_WFI() {
 
 // YIELD<c>
 bool TranslatorVisitor::thumb16_YIELD() {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
     return RaiseException(Exception::Yield);

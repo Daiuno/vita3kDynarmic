@@ -40,6 +40,9 @@ public:
      */
     void ClearCache();
 
+    /// Vita3K iOS (ARM64 backend only): how many times the code cache filled up and was wiped
+    std::uint64_t CodeCacheFullClears() const;
+
     /**
      * Invalidate the code cache at a range of addresses.
      * @param start_address The starting address of the range to invalidate.

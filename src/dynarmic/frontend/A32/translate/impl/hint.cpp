@@ -9,7 +9,7 @@
 namespace Dynarmic::A32 {
 
 bool TranslatorVisitor::arm_PLD_imm(bool /*add*/, bool R, Reg /*n*/, Imm<12> /*imm12*/) {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
 
@@ -18,7 +18,7 @@ bool TranslatorVisitor::arm_PLD_imm(bool /*add*/, bool R, Reg /*n*/, Imm<12> /*i
 }
 
 bool TranslatorVisitor::arm_PLD_reg(bool /*add*/, bool R, Reg /*n*/, Imm<5> /*imm5*/, ShiftType /*shift*/, Reg /*m*/) {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
 
@@ -27,7 +27,7 @@ bool TranslatorVisitor::arm_PLD_reg(bool /*add*/, bool R, Reg /*n*/, Imm<5> /*im
 }
 
 bool TranslatorVisitor::arm_SEV() {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
 
@@ -35,7 +35,7 @@ bool TranslatorVisitor::arm_SEV() {
 }
 
 bool TranslatorVisitor::arm_SEVL() {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
 
@@ -43,7 +43,7 @@ bool TranslatorVisitor::arm_SEVL() {
 }
 
 bool TranslatorVisitor::arm_WFE() {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
 
@@ -59,7 +59,7 @@ bool TranslatorVisitor::arm_WFI() {
 }
 
 bool TranslatorVisitor::arm_YIELD() {
-    if (!options.hook_hint_instructions) {
+    if (!options.hook_hint_instructions || true) {
         return true;
     }
 

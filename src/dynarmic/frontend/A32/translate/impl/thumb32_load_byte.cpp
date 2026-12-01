@@ -8,7 +8,7 @@
 
 namespace Dynarmic::A32 {
 static bool PLDHandler(TranslatorVisitor& v, bool W) {
-    if (!v.options.hook_hint_instructions) {
+    if (!v.options.hook_hint_instructions || true) {
         return true;
     }
 
@@ -18,7 +18,7 @@ static bool PLDHandler(TranslatorVisitor& v, bool W) {
 }
 
 static bool PLIHandler(TranslatorVisitor& v) {
-    if (!v.options.hook_hint_instructions) {
+    if (!v.options.hook_hint_instructions || true) {
         return true;
     }
 

@@ -29,8 +29,10 @@ bool TranslatorVisitor::VFPConditionPassed(Cond cond) {
 }
 
 bool TranslatorVisitor::InterpretThisInstruction() {
-    ir.SetTerm(IR::Term::Interpret(ir.current_location));
-    return false;
+    // The arm64 backend has no interpreter fallback (an Interpret terminal is ASSERT_FALSE there, which
+    // aborted the app: Dynasty Warriors 8 on iOS). Raise it as an undefined instruction instead: the
+    // embedder logs it and execution goes on after it, as the x64 backend's fallback lets it.
+    return RaiseException(Exception::UndefinedInstruction);
 }
 
 bool TranslatorVisitor::UnpredictableInstruction() {

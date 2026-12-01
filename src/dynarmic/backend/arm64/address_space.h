@@ -43,6 +43,9 @@ public:
 
     void ClearCache();
 
+    // Vita3K iOS: times the cache filled up and was wiped to make room
+    std::uint64_t cache_full_clears = 0;
+
     void DumpDisassembly() const;
 
 protected:
